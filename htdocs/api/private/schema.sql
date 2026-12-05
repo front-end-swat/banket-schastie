@@ -34,3 +34,11 @@ CREATE TABLE IF NOT EXISTS request_limits (
     started INTEGER NOT NULL,
     attempts INTEGER NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS booking_notifications (
+    booking_id INTEGER PRIMARY KEY REFERENCES bookings(id) ON DELETE CASCADE,
+    status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'sending', 'sent', 'failed')),
+    attempts INTEGER NOT NULL DEFAULT 0,
+    last_attempt_at INTEGER,
+    sent_at INTEGER
+);

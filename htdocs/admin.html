@@ -81,6 +81,9 @@
     .admin-card__actions { flex-wrap: wrap; align-items: center; }
   .admin-card__actions select { padding: .35rem; max-width: 100%; }
   .admin-card__info { min-width: 0; overflow-wrap: anywhere; }
+  .admin-card__info .notification-status { margin-top: .5rem; color: #522b3d; }
+  .btn-notify { color: #fff; background: #55283a; border: 0; border-radius: 6px; padding: 8px 12px; cursor: pointer; }
+  .btn-notify:disabled { opacity: .65; cursor: wait; }
   @media (max-width: 560px) {
     .admin-card { align-items: stretch; flex-direction: column; gap: .75rem; }
   }
@@ -251,6 +254,17 @@ function switchTab(name) {
 }
 
 // ===== Bookings =====
+function notificationLabel(booking) {
+  if (!booking.notification_status) return '';
+  if (booking.notification_status === 'sent') return 'Письмо отправлено';
+  if (!Number(booking.notifications_enabled)) return 'Почта ещё не настроена';
+  return {
+    pending: 'Письмо ожидает отправки',
+    sending: 'Письмо отправляется',
+    failed: 'Письмо не отправлено',
+  }[booking.notification_status] || '';
+}
+
 async function loadBookings() {
   const data = await api('/bookings');
   if (!data) return;
@@ -260,7 +274,7 @@ async function loadBookings() {
   list.innerHTML = data.map(b => `
     <div class="admin-card">
       <div class="admin-card__info">
-        <h3>${escapeHtml(b.name)}</h3>
+        <h3>№${b.id} · ${escapeHtml(b.name)}</h3>
         <p>📞 ${escapeHtml(b.phone)}</p>
         ${b.email ? `<p>✉️ ${escapeHtml(b.email)}</p>` : ''}
         ${b.date ? `<p>📅 ${escapeHtml(b.date)}</p>` : ''}
@@ -268,6 +282,7 @@ async function loadBookings() {
         ${b.guests ? `<p>👥 ${escapeHtml(b.guests)} гостей</p>` : ''}
         ${b.message ? `<p>📝 ${escapeHtml(b.message)}</p>` : ''}
         <span class="date">${escapeHtml(b.created_at)}</span>
+        ${b.notification_status ? `<p class="notification-status">${notificationLabel(b)}</p>` : ''}
       </div>
       <div class="admin-card__actions">
         <label>
@@ -277,6 +292,9 @@ async function loadBookings() {
               `<option value="${value}" ${value === b.status ? 'selected' : ''}>${name}</option>`).join('')}
           </select>
         </label>
+        ${Number(b.notifications_enabled) && ['pending', 'failed'].includes(b.notification_status)
+          ? `<button class="btn-notify" onclick="retryNotification(${b.id}, this)">${b.notification_status === 'failed' ? 'Повторить отправку' : 'Отправить письмо'}</button>`
+          : ''}
         <button class="btn-danger" onclick="deleteBooking(${b.id})">Удалить</button>
       </div>
     </div>
@@ -291,6 +309,16 @@ async function updateBookingStatus(id, select) {
   });
   select.disabled = false;
   await loadBookings();
+}
+
+async function retryNotification(id, button) {
+  button.disabled = true;
+  try {
+    await api('/bookings/' + id + '/notification', { method: 'POST' });
+    await loadBookings();
+  } finally {
+    button.disabled = false;
+  }
 }
 
 async function deleteBooking(id) {

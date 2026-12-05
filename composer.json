@@ -1,0 +1,12 @@
+{
+  "name": "schastie/banquet-site",
+  "description": "Banquet venue website and request notifications",
+  "require": {
+    "php": ">=8.4",
+    "phpmailer/phpmailer": "^7.0"
+  },
+  "config": {
+    "vendor-dir": "htdocs/api/private/vendor",
+    "sort-packages": true
+  }
+}

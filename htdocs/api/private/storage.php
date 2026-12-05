@@ -9,14 +9,18 @@ function openDatabase(bool $demo): PDO
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
     ]);
     $database->exec('PRAGMA busy_timeout = 5000');
-    if ((int) $database->query('PRAGMA user_version')->fetchColumn() >= 1) {
+    $database->exec('PRAGMA foreign_keys = ON');
+    if ((int) $database->query('PRAGMA user_version')->fetchColumn() >= 2) {
         return $database;
     }
 
     $database->exec('BEGIN IMMEDIATE');
     try {
-        if ((int) $database->query('PRAGMA user_version')->fetchColumn() < 1) {
+        $version = (int) $database->query('PRAGMA user_version')->fetchColumn();
+        if ($version < 2) {
             $database->exec(file_get_contents(__DIR__ . '/schema.sql'));
+        }
+        if ($version < 1) {
             $columns = array_column($database->query('PRAGMA table_info(bookings)')->fetchAll(), 'name');
             if (!in_array('status', $columns, true)) {
                 $database->exec("ALTER TABLE bookings ADD COLUMN status TEXT NOT NULL DEFAULT 'new'
@@ -26,7 +30,9 @@ function openDatabase(bool $demo): PDO
                 $database->exec("ALTER TABLE bookings ADD COLUMN service_name TEXT NOT NULL DEFAULT ''");
             }
             seedCatalog($database, $demo);
-            $database->exec('PRAGMA user_version = 1');
+        }
+        if ($version < 2) {
+            $database->exec('PRAGMA user_version = 2');
         }
         $database->exec('COMMIT');
     } catch (Throwable $error) {

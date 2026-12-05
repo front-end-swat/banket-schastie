@@ -2,3 +2,4 @@
 /htdocs/api/private/config.php
 /htdocs/api/private/*.sqlite*
 /htdocs/api/private/*.db*
+/htdocs/api/private/vendor/

@@ -83,7 +83,8 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       if (response.ok) {
-        showToast('Заявка принята. Дата мероприятия пока не подтверждена.');
+        const receipt = await response.json();
+        showToast('Заявка принята. Номер ' + receipt.id + '. Дата пока не подтверждена.');
         const serviceId = form.elements.service_id.value;
         form.reset();
         form.elements.service_id.value = serviceId;

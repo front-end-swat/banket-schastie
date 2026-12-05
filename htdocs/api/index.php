@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require __DIR__ . '/private/storage.php';
+require __DIR__ . '/private/notifications.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -74,7 +75,7 @@ function requireAdmin(): void
     }
 }
 
-function createBooking(PDO $database, array $data): never
+function createBooking(PDO $database, array $data, ?Closure $transport): never
 {
     $name = field($data['name'] ?? null, 100);
     $phone = field($data['phone'] ?? null, 30);
@@ -115,10 +116,27 @@ function createBooking(PDO $database, array $data): never
     }
 
     consumeAttempt($database, rateKey('booking'), 3600, 10);
-    $query = $database->prepare('INSERT INTO bookings (name, phone, email, date, guests, message, service_name)
-        VALUES (?, ?, ?, ?, ?, ?, ?)');
-    $query->execute([$name, $phone, $email, $date, $guests, $message, $service]);
-    respond(['ok' => true], 201);
+    $database->beginTransaction();
+    try {
+        $query = $database->prepare('INSERT INTO bookings (name, phone, email, date, guests, message, service_name)
+            VALUES (?, ?, ?, ?, ?, ?, ?)');
+        $query->execute([$name, $phone, $email, $date, $guests, $message, $service]);
+        $id = (int) $database->lastInsertId();
+        $database->prepare('INSERT INTO booking_notifications (booking_id) VALUES (?)')->execute([$id]);
+        $database->commit();
+    } catch (Throwable $error) {
+        $database->rollBack();
+        throw $error;
+    }
+
+    if ($transport !== null) {
+        try {
+            deliverBookingNotification($database, $id, $transport);
+        } catch (Throwable) {
+            error_log('Unable to complete booking notification #' . $id);
+        }
+    }
+    respond(['ok' => true, 'id' => $id], 201);
 }
 
 function editBooking(PDO $database, int $id, array $data): void
@@ -196,12 +214,19 @@ try {
         'admin_login' => getenv('ADMIN_LOGIN') ?: 'admin',
         'admin_password_hash' => getenv('ADMIN_PASSWORD_HASH') ?: '',
         'demo_content' => true,
+        'mail_host' => getenv('BOOKING_MAIL_HOST') ?: 'smtp.mail.ru',
+        'mail_port' => (int) (getenv('BOOKING_MAIL_PORT') ?: 587),
+        'mail_user' => getenv('BOOKING_MAIL_USER') ?: '',
+        'mail_password' => getenv('BOOKING_MAIL_PASSWORD') ?: '',
+        'mail_recipient' => getenv('BOOKING_MAIL_RECIPIENT') ?: '',
+        'mail_admin_url' => getenv('BOOKING_MAIL_ADMIN_URL') ?: '',
     ];
     $local = __DIR__ . '/private/config.php';
     if (is_file($local)) {
         $config = array_replace($config, require $local);
     }
     $db = openDatabase($config['demo_content']);
+    $transport = notificationTransport($config);
     $method = $_SERVER['REQUEST_METHOD'];
     $route = $_GET['route'] ?? '';
     if (!is_string($route)) {
@@ -225,12 +250,38 @@ try {
             respond(['ok' => true]);
         case 'GET bookings':
             requireAdmin();
-            respond($db->query('SELECT * FROM bookings ORDER BY created_at DESC, id DESC')->fetchAll());
+            $query = $db->prepare("
+                SELECT b.*, CASE
+                    WHEN n.status = 'sending' AND n.last_attempt_at < :stale THEN 'failed'
+                    ELSE n.status
+                END AS notification_status, n.attempts AS notification_attempts,
+                :enabled AS notifications_enabled
+                FROM bookings b
+                LEFT JOIN booking_notifications n ON n.booking_id = b.id
+                ORDER BY b.created_at DESC, b.id DESC
+            ");
+            $query->bindValue(':stale', time() - NOTIFICATION_RETRY_AFTER, PDO::PARAM_INT);
+            $query->bindValue(':enabled', $transport !== null, PDO::PARAM_BOOL);
+            $query->execute();
+            respond($query->fetchAll());
         case 'POST bookings':
-            createBooking($db, requestData());
+            createBooking($db, requestData(), $transport);
         case 'POST reviews':
             requireAdmin();
             createReview($db, requestData());
+    }
+
+    if ($method === 'POST' && preg_match('~^bookings/([1-9][0-9]{0,17})/notification$~D', $route, $parts)) {
+        requireAdmin();
+        session_write_close();
+        if ($transport === null) {
+            throw new RequestError(503, 'Канал уведомлений пока не настроен.');
+        }
+        $status = deliverBookingNotification($db, (int) $parts[1], $transport);
+        if ($status === null) {
+            throw new RequestError(404, 'Уведомление для этой заявки не найдено.');
+        }
+        respond(['status' => $status]);
     }
 
     if (!preg_match('~^(bookings|reviews|services)/([1-9][0-9]{0,17})$~D', $route, $parts)) {
