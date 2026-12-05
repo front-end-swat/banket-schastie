@@ -1,5 +1,4 @@
-node_modules/
-backend/data.db
-backend/seed*.js
 .DS_Store
-*.log
+/htdocs/api/private/config.php
+/htdocs/api/private/*.sqlite*
+/htdocs/api/private/*.db*
