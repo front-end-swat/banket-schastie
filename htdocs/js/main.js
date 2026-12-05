@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const href = link.getAttribute('href');
     if (href === currentPage) {
       link.classList.add('nav__link--active');
+      link.setAttribute('aria-current', 'page');
     }
   });
 
@@ -46,21 +47,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Particles
-  const particlesContainer = document.getElementById('particles');
-  if (particlesContainer) {
-    for (let i = 0; i < 40; i++) {
-      const p = document.createElement('div');
-      p.className = 'particle';
-      p.style.left = Math.random() * 100 + '%';
-      p.style.width = p.style.height = (2 + Math.random() * 4) + 'px';
-      p.style.animationDuration = (10 + Math.random() * 20) + 's';
-      p.style.animationDelay = Math.random() * 15 + 's';
-      p.style.opacity = 0.2 + Math.random() * 0.4;
-      particlesContainer.appendChild(p);
-    }
-  }
-
   // Reveal animation on scroll (Intersection Observer)
   const revealElements = document.querySelectorAll(
     '.section__header, .about__item, .service-card, .gallery__item, .review-card, .contact__item, .contact__form'
@@ -75,58 +61,76 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.1 });
   revealElements.forEach(el => revealObserver.observe(el));
 
-  // Gallery lightbox
-  const galleryItems = document.querySelectorAll('.gallery__item');
+  const galleryItems = [...document.querySelectorAll('.gallery__item')];
+  const filters = [...document.querySelectorAll('.gallery-filter')];
+
+  filters.forEach(button => button.addEventListener('click', () => {
+    filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
+    const category = button.dataset.filter;
+    galleryItems.forEach(item => {
+      item.hidden = category !== 'all' && !item.dataset.category.split(' ').includes(category);
+    });
+  }));
+
   if (galleryItems.length) {
     const lightbox = document.createElement('dialog');
     lightbox.className = 'lightbox';
-    lightbox.setAttribute('aria-label', 'Просмотр фотографии');
+    lightbox.setAttribute('aria-label', 'Просмотр фотографий');
+
+    const image = document.createElement('img');
+    const caption = document.createElement('p');
+    caption.className = 'lightbox__caption';
+    caption.setAttribute('aria-live', 'polite');
+
+    const toolbar = document.createElement('div');
+    toolbar.className = 'lightbox__toolbar';
+
+    const previous = document.createElement('button');
+    previous.type = 'button';
+    previous.textContent = '← Назад';
     const close = document.createElement('button');
     close.type = 'button';
-    close.className = 'lightbox__close';
     close.textContent = 'Закрыть';
-    close.addEventListener('click', () => lightbox.close());
-    const lightboxImg = document.createElement('img');
-    lightbox.append(lightboxImg, close);
+    close.autofocus = true;
+    const next = document.createElement('button');
+    next.type = 'button';
+    next.textContent = 'Вперёд →';
+
+    toolbar.append(previous, close, next);
+    lightbox.append(image, caption, toolbar);
     document.body.appendChild(lightbox);
-    galleryItems.forEach(item => {
-      item.addEventListener('click', () => {
-        const img = item.querySelector('img');
-        if (img) {
-          lightboxImg.src = img.src;
-          lightboxImg.alt = img.alt;
-          lightbox.showModal();
-        }
-      });
-    });
+
+    let visibleItems = [];
+    let currentIndex = 0;
+    function openImage(index) {
+      currentIndex = (index + visibleItems.length) % visibleItems.length;
+      const item = visibleItems[currentIndex];
+      const preview = item.querySelector('img');
+      const label = item.querySelector('.gallery__caption > span');
+      const kind = item.querySelector('.gallery__caption > small');
+      image.src = preview.currentSrc || preview.src;
+      image.alt = preview.alt;
+      caption.textContent = (kind ? label.textContent + ' · ' + kind.textContent : label.textContent)
+        + ' · ' + (currentIndex + 1) + ' из ' + visibleItems.length;
+    }
+
+    galleryItems.forEach(item => item.addEventListener('click', () => {
+      visibleItems = galleryItems.filter(photo => !photo.hidden);
+      openImage(visibleItems.indexOf(item));
+      previous.hidden = next.hidden = visibleItems.length === 1;
+      lightbox.showModal();
+    }));
+    previous.addEventListener('click', () => openImage(currentIndex - 1));
+    next.addEventListener('click', () => openImage(currentIndex + 1));
+    close.addEventListener('click', () => lightbox.close());
     lightbox.addEventListener('click', event => {
       if (event.target === lightbox) lightbox.close();
     });
-  }
-
-  // Gallery filters
-  const filters = document.querySelectorAll('.gallery-filter');
-  const grid = document.getElementById('galleryGrid');
-  if (filters.length && grid) {
-    filters.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filters.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        grid.querySelectorAll('.gallery__item').forEach(item => {
-          if (filter === 'all' || item.dataset.category === filter) {
-            item.style.display = '';
-          } else {
-            item.style.display = 'none';
-          }
-        });
-        // Re-trigger masonry-like layout
-        setTimeout(() => {
-          grid.querySelectorAll('.gallery__item').forEach(item => {
-            item.style.opacity = '';
-          });
-        }, 50);
-      });
+    lightbox.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        openImage(currentIndex + (event.key === 'ArrowRight' ? 1 : -1));
+      }
     });
   }
 

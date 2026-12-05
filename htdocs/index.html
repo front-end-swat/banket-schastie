@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Банкетный зал «Счастье» — Идеальное место для вашего торжества</title>
-  <meta name="description" content="Банкетный зал «Счастье» в Москве. До 200 гостей, авторская кухня, 3D-тур, фотогалерея. Забронируйте зал для свадьбы, корпоратива или дня рождения.">
+  <title>Банкетный зал «Счастье» — свадьбы, юбилеи и корпоративы</title>
+  <meta name="description" content="Банкетный зал «Счастье» в Москве. Фотогалерея интерьеров, пакеты услуг и форма заявки на свадьбу, юбилей или корпоратив.">
   <meta property="og:title" content="Банкетный зал «Счастье»">
-  <meta property="og:description" content="Идеальное место для вашего незабываемого торжества">
+  <meta property="og:description" content="Пакеты услуг, фотогалерея и заявка на банкет в Москве">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="images/gallery/img-1.jpg">
+  <meta property="og:image" content="images/gallery/demo-hall.jpg">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=gallery">
 </head>
 <body>
 
@@ -24,11 +24,11 @@
           <span class="logo__icon">&#9825;</span>
           <span class="logo__text">Счастье</span>
         </a>
-        <nav class="nav" id="nav">
+        <nav class="nav" id="nav" aria-label="Основное меню">
           <a href="index.html" class="nav__link">Главная</a>
+          <a href="about.html" class="nav__link">О нас</a>
           <a href="services.html" class="nav__link">Услуги</a>
-          <a href="gallery.html" class="nav__link">Фото</a>
-          <a href="tour.html" class="nav__link">3D-тур</a>
+          <a href="gallery.html" class="nav__link">Галерея</a>
           <a href="reviews.html" class="nav__link">Отзывы</a>
           <a href="contact.html" class="nav__link">Контакты</a>
         </nav>
@@ -39,49 +39,55 @@
     </div>
   </header>
 
+  <main>
   <section class="hero" id="hero">
-    <div class="hero__overlay"></div>
-    <div class="hero__bg"></div>
-    <div class="hero__particles" id="particles"></div>
-    <div class="container">
+    <div class="container hero__layout">
       <div class="hero__content">
-        <h1 class="hero__title">Банкетный зал «Счастье»</h1>
-        <p class="hero__subtitle">Идеальное место для вашего незабываемого торжества</p>
+        <h1 class="hero__title">Банкетный зал <span>«Счастье»</span></h1>
+        <p class="hero__subtitle">Площадка для свадеб, юбилеев и корпоративов в Москве. Выберите оформление, сравните пакеты и расскажите, каким вы видите свой вечер.</p>
         <div class="hero__actions">
-          <a href="contact.html" class="btn btn--primary">Оставить заявку</a>
-          <a href="tour.html" class="btn btn--outline">Виртуальный тур</a>
+          <a href="#contactForm" class="btn btn--primary">Оставить заявку</a>
+          <a href="gallery.html" class="btn btn--outline">Посмотреть фото</a>
         </div>
+        <ul class="hero__facts" aria-label="Возможности площадки">
+          <li>До 200 гостей</li><li>Банкетное меню</li><li>Сцена и свет</li>
+        </ul>
       </div>
+      <figure class="hero__photo">
+        <img src="images/gallery/demo-hall.jpg" alt="Светлый банкетный зал с сервированными столами" fetchpriority="high" width="1774" height="887">
+        <figcaption>Визуализация банкетного зала</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="section about" id="about">
+  <section class="section occasions" id="occasions" aria-labelledby="occasions-title">
     <div class="container">
-      <div class="section__header">
-        <h2 class="section__title">Почему «Счастье»</h2>
-        <p class="section__subtitle">Всё для вашего идеального праздника</p>
+      <div class="section__header section__header--left">
+        <h2 class="section__title" id="occasions-title">Форматы мероприятий</h2>
+        <p class="section__subtitle">От камерного ужина до вечера с рассадкой, ведущим и программой.</p>
       </div>
-      <div class="about__grid">
-        <div class="about__item">
-          <div class="about__icon">&#127881;</div>
-          <h3 class="about__title">До 200 гостей</h3>
-          <p class="about__text">Просторный зал, разделённый на зоны для танцев и банкета</p>
-        </div>
-        <div class="about__item">
-          <div class="about__icon">&#127860;</div>
-          <h3 class="about__title">Авторская кухня</h3>
-          <p class="about__text">Изысканное меню от шеф-повара с европейскими и национальными блюдами</p>
-        </div>
-        <div class="about__item">
-          <div class="about__icon">&#127912;</div>
-          <h3 class="about__title">Дизайнерский интерьер</h3>
-          <p class="about__text">Современный стиль, светодизайн, фотозона — всё для ваших фото</p>
-        </div>
-        <div class="about__item">
-          <div class="about__icon">&#127908;</div>
-          <h3 class="about__title">Полное оснащение</h3>
-          <p class="about__text">Профессиональный звук, свет, сцена, проектор и караоке</p>
-        </div>
+      <div class="occasion-grid">
+        <article class="occasion-card">
+          <img src="images/gallery/img-3.jpg" alt="Арка и сервировка свадебного зала" loading="lazy">
+          <div class="occasion-card__body">
+            <h3>Свадьбы</h3>
+            <p>Продумайте место для церемонии, расположение столов и первый танец. Оформление можно подобрать по фотографиям сервировки и зала.</p>
+          </div>
+        </article>
+        <article class="occasion-card">
+          <img src="images/gallery/demo-stage.jpg" alt="Визуализация сцены со шторами" loading="lazy">
+          <div class="occasion-card__body">
+            <h3>Корпоративы</h3>
+            <p>Запланируйте встречу команды, выступления и банкет. В заявке укажите, нужны ли сцена, экран и звуковое сопровождение.</p>
+          </div>
+        </article>
+        <article class="occasion-card">
+          <img src="images/gallery/img-2.jpg" alt="Бокалы и высокие подсвечники на праздничном столе" loading="lazy">
+          <div class="occasion-card__body">
+            <h3>Дни рождения и юбилеи</h3>
+            <p>Выберите семейный ужин или вечер с музыкой. При обсуждении меню можно уточнить подачу торта и пожелания по блюдам.</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -89,8 +95,8 @@
   <section class="section services" id="services">
     <div class="container">
       <div class="section__header">
-        <h2 class="section__title">Наши услуги</h2>
-        <p class="section__subtitle">Выберите подходящий пакет</p>
+        <h2 class="section__title">Пакеты услуг</h2>
+        <p class="section__subtitle">Сравните меню, обслуживание и дополнительные услуги. Цены указаны за гостя.</p>
       </div>
       <div class="services__grid" id="servicesGrid"></div>
       <div class="section__more">
@@ -103,17 +109,20 @@
     <div class="container">
       <div class="section__header">
         <h2 class="section__title">Фотогалерея</h2>
-        <p class="section__subtitle">Примеры оформления зала и сервировки</p>
+        <p class="section__subtitle">Интерьеры, оформление столов и идеи для вашего вечера.</p>
       </div>
       <div class="gallery__grid gallery__grid--compact" id="galleryGrid">
-        <button type="button" class="gallery__item gallery__item--wide" aria-label="Увеличить фотографию интерьера">
+        <button type="button" class="gallery__item gallery__item--lead">
+          <img src="images/gallery/demo-hall.jpg" alt="Круглые столы и люстра в светлом банкетном зале" loading="lazy">
+          <span class="gallery__caption"><span>Банкетный зал</span><small>Визуализация</small></span>
+        </button>
+        <button type="button" class="gallery__item">
           <img src="images/gallery/img-1.jpg" alt="Банкетный стол на фоне фиолетовой подсветки" loading="lazy">
+          <span class="gallery__caption"><span>Вечерняя сервировка</span></span>
         </button>
-        <button type="button" class="gallery__item" aria-label="Увеличить фотографию сервировки">
-          <img src="images/gallery/img-2.jpg" alt="Сервировка с высокими подсвечниками" loading="lazy">
-        </button>
-        <button type="button" class="gallery__item" aria-label="Увеличить фотографию оформления зала">
-          <img src="images/gallery/img-3.jpg" alt="Свадебное оформление зала" loading="lazy">
+        <button type="button" class="gallery__item">
+          <img src="images/gallery/demo-stage.jpg" alt="Сцена со шторами и фиолетовой подсветкой" loading="lazy">
+          <span class="gallery__caption"><span>Сцена и подсветка</span><small>Визуализация</small></span>
         </button>
       </div>
       <div class="section__more">
@@ -122,12 +131,23 @@
     </div>
   </section>
 
-  <section class="section tour-preview" id="tour">
-    <div class="container">
-      <div class="tour-preview__content">
-        <h2 class="tour-preview__title">Виртуальный 3D-тур</h2>
-        <p class="tour-preview__text">Откройте демонстрационные панорамы зала, лобби и сцены.</p>
-        <a href="tour.html" class="btn btn--primary">Запустить 3D-тур</a>
+  <section class="section planning" id="planning" aria-labelledby="planning-title">
+    <div class="container planning__layout">
+      <figure class="planning__photo">
+        <img src="images/gallery/demo-lobby.jpg" alt="Светлая зона встречи с люстрой и стойкой" loading="lazy">
+        <figcaption>Визуализация зоны встречи</figcaption>
+      </figure>
+      <div>
+        <div class="section__header section__header--left">
+          <h2 class="section__title" id="planning-title">Как спланировать банкет</h2>
+          <p class="section__subtitle">Начать можно с примерного числа гостей. Остальные детали уточняются по мере подготовки.</p>
+        </div>
+        <ol class="planning__steps">
+          <li><div><h3>Выберите дату и формат</h3><p>Укажите желаемую дату, время и ориентировочное число гостей. Если даты пока нет, можно оставить поле пустым.</p></div></li>
+          <li><div><h3>Сравните пакеты</h3><p>Посмотрите состав услуг. Если нужен особый декор, оборудование или отдельное меню, добавьте это в пожелания.</p></div></li>
+          <li><div><h3>Отправьте заявку</h3><p>Заявка сохраняется с выбранным пакетом. Дату, расстановку столов и итоговую стоимость согласовывают отдельно.</p></div></li>
+        </ol>
+        <a href="services.html" class="btn btn--wine">Сравнить пакеты</a>
       </div>
     </div>
   </section>
@@ -145,11 +165,26 @@
     </div>
   </section>
 
+  <section class="section questions" id="faq" aria-labelledby="faq-title">
+    <div class="container questions__layout">
+      <div class="section__header section__header--left">
+        <h2 class="section__title" id="faq-title">Частые вопросы</h2>
+        <p class="section__subtitle">Что полезно знать до заполнения заявки.</p>
+      </div>
+      <div class="questions__list">
+        <details><summary>Как рассчитать стоимость банкета?</summary><p>Для первичной оценки умножьте цену пакета за гостя на примерное число гостей. Дополнительные услуги и окончательный состав меню уточняются при согласовании.</p></details>
+        <details><summary>Можно ли оставить заявку без даты?</summary><p>Да. Имя и телефон обязательны, а дату и число гостей можно указать позже. Если рассматриваете несколько дней, перечислите их в пожеланиях.</p></details>
+        <details><summary>Как учесть пищевые ограничения?</summary><p>В пожеланиях можно указать, нужны ли детские или вегетарианские блюда и какие ингредиенты необходимо исключить. Состав меню уточняют отдельно.</p></details>
+        <details><summary>Когда дата считается подтверждённой?</summary><p>После отдельного согласования условий. Сообщение на сайте подтверждает получение заявки.</p></details>
+      </div>
+    </div>
+  </section>
+
   <section class="section contact" id="contact">
     <div class="container">
       <div class="section__header">
-        <h2 class="section__title">Свяжитесь с нами</h2>
-        <p class="section__subtitle">Ответим на все вопросы и поможем с бронированием</p>
+        <h2 class="section__title">Расскажите о мероприятии</h2>
+        <p class="section__subtitle">Укажите дату, гостей и важные детали. Можно начать с имени и телефона.</p>
       </div>
       <div class="contact__grid">
         <div class="contact__info">
@@ -198,6 +233,8 @@
     </div>
   </section>
 
+  </main>
+
   <footer class="footer">
     <div class="container">
       <div class="footer__inner">
@@ -205,11 +242,10 @@
           <span class="footer__logo">Банкетный зал «Счастье»</span>
           <p class="footer__copy">&copy; 2026 Все права защищены</p>
         </div>
-        <nav class="footer__nav">
+        <nav class="footer__nav" aria-label="Разделы сайта">
           <a href="about.html">О нас</a>
           <a href="services.html">Услуги</a>
-          <a href="gallery.html">Фото</a>
-          <a href="tour.html">3D-тур</a>
+          <a href="gallery.html">Галерея</a>
           <a href="reviews.html">Отзывы</a>
           <a href="contact.html">Контакты</a>
         </nav>
@@ -227,6 +263,6 @@
     renderReviews('reviewsSlider', 3);
   </script>
   <script src="js/form.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=gallery"></script>
 </body>
 </html>

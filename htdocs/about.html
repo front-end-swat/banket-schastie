@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=gallery">
 </head>
 <body>
 
@@ -19,11 +19,11 @@
           <span class="logo__icon">&#9825;</span>
           <span class="logo__text">Счастье</span>
         </a>
-        <nav class="nav" id="nav">
+        <nav class="nav" id="nav" aria-label="Основное меню">
+          <a href="index.html" class="nav__link">Главная</a>
           <a href="about.html" class="nav__link">О нас</a>
           <a href="services.html" class="nav__link">Услуги</a>
-          <a href="gallery.html" class="nav__link">Фото</a>
-          <a href="tour.html" class="nav__link">3D-тур</a>
+          <a href="gallery.html" class="nav__link">Галерея</a>
           <a href="reviews.html" class="nav__link">Отзывы</a>
           <a href="contact.html" class="nav__link">Контакты</a>
         </nav>
@@ -34,14 +34,36 @@
     </div>
   </header>
 
+  <main>
   <section class="page-hero">
     <div class="container">
       <h1 class="page-hero__title">О нас</h1>
-      <p class="page-hero__subtitle">Почему выбирают «Счастье»</p>
+      <p class="page-hero__subtitle">Банкетная площадка для камерных и больших мероприятий</p>
     </div>
   </section>
 
-  <section class="section about">
+  <section class="section venue" aria-labelledby="venue-title">
+    <div class="container planning__layout">
+      <figure class="planning__photo">
+        <img src="images/gallery/demo-hall.jpg" alt="Общий вид банкетного зала с круглыми столами" width="1774" height="887">
+        <figcaption>Визуализация банкетного зала</figcaption>
+      </figure>
+      <div>
+        <div class="section__header section__header--left">
+          <h2 class="section__title" id="venue-title">Пространство для вашего формата</h2>
+          <p class="section__subtitle">Обсудите заранее, как гости будут перемещаться между столами, сценой и зоной встречи.</p>
+        </div>
+        <dl class="venue__details">
+          <div><dt>Банкетная зона</dt><dd>Расстановку столов обсуждают с учётом числа гостей, проходов и места для программы.</dd></div>
+          <div><dt>Сцена и танцпол</dt><dd>Заранее укажите, если нужны место для ведущего, экран, микрофоны или свет для выступления.</dd></div>
+          <div><dt>Встреча гостей</dt><dd>Решите, нужна ли отдельная зона для фуршета, подарков или фотографий перед началом банкета.</dd></div>
+        </dl>
+        <a href="gallery.html" class="btn btn--wine">Посмотреть интерьеры</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about" aria-label="Возможности площадки">
     <div class="container">
       <div class="about__grid">
         <div class="about__item">
@@ -67,16 +89,18 @@
         <div class="about__item">
           <div class="about__icon">&#128247;</div>
           <h3 class="about__title">Фото- и видеосъёмка</h3>
-          <p class="about__text">Сотрудничаем с лучшими фотографами и видеографами города. Предоставляем фотозону с профессиональным светом.</p>
+          <p class="about__text">Если планируете съёмку, укажите, нужна ли фотозона, свободная площадка для штатива или отдельный свет.</p>
         </div>
         <div class="about__item">
           <div class="about__icon">&#128738;</div>
           <h3 class="about__title">Удобная парковка</h3>
-          <p class="about__text">Охраняемая парковка на 50 мест. Удобный подъезд для гостей и трансфера.</p>
+          <p class="about__text">Если гости приедут на автомобилях или трансфере, уточните условия подъезда и парковки при согласовании.</p>
         </div>
       </div>
     </div>
   </section>
+
+  </main>
 
   <footer class="footer">
     <div class="container">
@@ -85,11 +109,10 @@
           <span class="footer__logo">Банкетный зал «Счастье»</span>
           <p class="footer__copy">&copy; 2026 Все права защищены</p>
         </div>
-        <nav class="footer__nav">
+        <nav class="footer__nav" aria-label="Разделы сайта">
           <a href="about.html">О нас</a>
           <a href="services.html">Услуги</a>
-          <a href="gallery.html">Фото</a>
-          <a href="tour.html">3D-тур</a>
+          <a href="gallery.html">Галерея</a>
           <a href="reviews.html">Отзывы</a>
           <a href="contact.html">Контакты</a>
         </nav>
@@ -97,6 +120,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=gallery"></script>
 </body>
 </html>

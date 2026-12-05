@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=gallery">
 </head>
 <body>
 
@@ -19,11 +19,11 @@
           <span class="logo__icon">&#9825;</span>
           <span class="logo__text">Счастье</span>
         </a>
-        <nav class="nav" id="nav">
+        <nav class="nav" id="nav" aria-label="Основное меню">
+          <a href="index.html" class="nav__link">Главная</a>
           <a href="about.html" class="nav__link">О нас</a>
           <a href="services.html" class="nav__link">Услуги</a>
-          <a href="gallery.html" class="nav__link">Фото</a>
-          <a href="tour.html" class="nav__link">3D-тур</a>
+          <a href="gallery.html" class="nav__link">Галерея</a>
           <a href="reviews.html" class="nav__link">Отзывы</a>
           <a href="contact.html" class="nav__link">Контакты</a>
         </nav>
@@ -34,10 +34,11 @@
     </div>
   </header>
 
+  <main>
   <section class="page-hero">
     <div class="container">
       <h1 class="page-hero__title">Контакты</h1>
-      <p class="page-hero__subtitle">Свяжитесь с нами для бронирования</p>
+      <p class="page-hero__subtitle">Расскажите о дате, числе гостей и формате мероприятия.</p>
     </div>
   </section>
 
@@ -45,6 +46,15 @@
     <div class="container">
       <div class="contact__grid">
         <div class="contact__info">
+          <div class="contact__intro">
+            <h2>Что добавить в заявку</h2>
+            <ul>
+              <li>Формат праздника и удобное время начала.</li>
+              <li>Примерное число гостей и предпочтительный пакет.</li>
+              <li>Пожелания по меню, рассадке, декору и оборудованию.</li>
+            </ul>
+            <a href="services.html">Сравнить пакеты услуг</a>
+          </div>
           <div class="contact__item">
             <div class="contact__icon">&#128205;</div>
             <div>
@@ -98,6 +108,8 @@
   </section>
 
 
+  </main>
+
   <footer class="footer">
     <div class="container">
       <div class="footer__inner">
@@ -105,11 +117,10 @@
           <span class="footer__logo">Банкетный зал «Счастье»</span>
           <p class="footer__copy">&copy; 2026 Все права защищены</p>
         </div>
-        <nav class="footer__nav">
+        <nav class="footer__nav" aria-label="Разделы сайта">
           <a href="about.html">О нас</a>
           <a href="services.html">Услуги</a>
-          <a href="gallery.html">Фото</a>
-          <a href="tour.html">3D-тур</a>
+          <a href="gallery.html">Галерея</a>
           <a href="reviews.html">Отзывы</a>
           <a href="contact.html">Контакты</a>
         </nav>
@@ -120,6 +131,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="js/api.js"></script>
   <script src="js/form.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=gallery"></script>
 </body>
 </html>

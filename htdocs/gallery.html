@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=gallery">
 </head>
 <body>
 
@@ -19,11 +19,11 @@
           <span class="logo__icon">&#9825;</span>
           <span class="logo__text">Счастье</span>
         </a>
-        <nav class="nav" id="nav">
+        <nav class="nav" id="nav" aria-label="Основное меню">
+          <a href="index.html" class="nav__link">Главная</a>
           <a href="about.html" class="nav__link">О нас</a>
           <a href="services.html" class="nav__link">Услуги</a>
-          <a href="gallery.html" class="nav__link">Фото</a>
-          <a href="tour.html" class="nav__link">3D-тур</a>
+          <a href="gallery.html" class="nav__link">Галерея</a>
           <a href="reviews.html" class="nav__link">Отзывы</a>
           <a href="contact.html" class="nav__link">Контакты</a>
         </nav>
@@ -34,43 +34,69 @@
     </div>
   </header>
 
+  <main>
   <section class="page-hero">
     <div class="container">
       <h1 class="page-hero__title">Фотогалерея</h1>
-      <p class="page-hero__subtitle">Примеры оформления зала и сервировки</p>
+      <p class="page-hero__subtitle">Интерьеры, сервировка и оформление мероприятий. Иллюстрации интерьеров отмечены отдельно.</p>
     </div>
   </section>
 
   <section class="section gallery">
     <div class="container">
-      <div class="gallery-filters" id="galleryFilters">
-        <button class="gallery-filter active" data-filter="all">Все</button>
-        <button class="gallery-filter" data-filter="interior">Интерьер</button>
-        <button class="gallery-filter" data-filter="wedding">Свадьба</button>
-        <button class="gallery-filter" data-filter="decor">Декор</button>
+      <div class="gallery-filters" aria-label="Фильтр фотографий">
+        <button type="button" class="gallery-filter" data-filter="all" aria-pressed="true">Все фото</button>
+        <button type="button" class="gallery-filter" data-filter="interior" aria-pressed="false">Интерьеры</button>
+        <button type="button" class="gallery-filter" data-filter="decor" aria-pressed="false">Сервировка</button>
+        <button type="button" class="gallery-filter" data-filter="event" aria-pressed="false">Мероприятия</button>
+        <button type="button" class="gallery-filter" data-filter="visual" aria-pressed="false">Визуализации</button>
       </div>
-      <div class="gallery__grid" id="galleryGrid">
-        <button type="button" class="gallery__item gallery__item--wide" data-category="interior">
-          <img src="images/gallery/img-1.jpg" alt="Интерьер зала">
+      <div class="gallery__grid gallery__grid--full" id="galleryGrid">
+        <button type="button" class="gallery__item gallery__item--lead" data-category="interior visual">
+          <img src="images/gallery/demo-hall.jpg" alt="Круглые столы и люстра в светлом банкетном зале">
+          <span class="gallery__caption"><span>Банкетный зал</span><small>Визуализация</small></span>
         </button>
         <button type="button" class="gallery__item" data-category="decor">
-          <img src="images/gallery/img-2.jpg" alt="Оформление стола">
+          <img src="images/gallery/img-2.jpg" alt="Бокалы и высокие подсвечники">
+          <span class="gallery__caption"><span>Детали стола</span></span>
         </button>
-        <button type="button" class="gallery__item" data-category="wedding">
-          <img src="images/gallery/img-3.jpg" alt="Торжество">
+        <button type="button" class="gallery__item" data-category="event">
+          <img src="images/gallery/img-3.jpg" alt="Накрытые столы и арка в свадебном зале">
+          <span class="gallery__caption"><span>Свадебное оформление</span></span>
+        </button>
+        <button type="button" class="gallery__item" data-category="interior visual">
+          <img src="images/gallery/demo-lobby.jpg" alt="Светлое лобби со стойкой и входной группой" loading="lazy">
+          <span class="gallery__caption"><span>Зона встречи гостей</span><small>Визуализация</small></span>
         </button>
         <button type="button" class="gallery__item" data-category="decor">
-          <img src="images/gallery/img-4.jpg" alt="Фотозона">
+          <img src="images/gallery/img-1.jpg" alt="Банкетный стол на фоне фиолетовой подсветки" loading="lazy">
+          <span class="gallery__caption"><span>Вечерняя сервировка</span></span>
         </button>
-        <button type="button" class="gallery__item gallery__item--wide" data-category="wedding">
-          <img src="images/gallery/img-5.jpg" alt="Свадьба">
+        <button type="button" class="gallery__item" data-category="event">
+          <img src="images/gallery/img-4.jpg" alt="Музыканты с микрофонами на мероприятии" loading="lazy">
+          <span class="gallery__caption"><span>Музыкальная программа</span></span>
         </button>
-        <button type="button" class="gallery__item" data-category="decor">
-          <img src="images/gallery/img-6.jpg" alt="Банкет">
+        <button type="button" class="gallery__item" data-category="event visual">
+          <img src="images/gallery/demo-stage.jpg" alt="Сцена со шторами и фиолетовой подсветкой" loading="lazy">
+          <span class="gallery__caption"><span>Сцена и подсветка</span><small>Визуализация</small></span>
         </button>
+        <button type="button" class="gallery__item" data-category="interior">
+          <img src="images/gallery/img-5.jpg" alt="Люстра и декоративные панели с фиолетовой подсветкой" loading="lazy">
+          <span class="gallery__caption"><span>Свет в интерьере</span></span>
+        </button>
+        <button type="button" class="gallery__item" data-category="interior">
+          <img src="images/gallery/img-6.jpg" alt="Кресла и столик рядом с декоративной стеной" loading="lazy">
+          <span class="gallery__caption"><span>Зона отдыха</span></span>
+        </button>
+      </div>
+      <div class="gallery__next">
+        <p>Понравился вариант оформления? Укажите его в пожеланиях к заявке.</p>
+        <a class="btn btn--wine" href="contact.html#contactForm">Оставить заявку</a>
       </div>
     </div>
   </section>
+
+  </main>
 
   <footer class="footer">
     <div class="container">
@@ -79,11 +105,10 @@
           <span class="footer__logo">Банкетный зал «Счастье»</span>
           <p class="footer__copy">&copy; 2026 Все права защищены</p>
         </div>
-        <nav class="footer__nav">
+        <nav class="footer__nav" aria-label="Разделы сайта">
           <a href="about.html">О нас</a>
           <a href="services.html">Услуги</a>
-          <a href="gallery.html">Фото</a>
-          <a href="tour.html">3D-тур</a>
+          <a href="gallery.html">Галерея</a>
           <a href="reviews.html">Отзывы</a>
           <a href="contact.html">Контакты</a>
         </nav>
@@ -91,6 +116,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=gallery"></script>
 </body>
 </html>
