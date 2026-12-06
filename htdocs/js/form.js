@@ -5,7 +5,13 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!form) return;
 
   const date = form.elements.date;
-  const requestedService = new URLSearchParams(location.search).get('service');
+  const params = new URLSearchParams(location.search);
+  const requestedService = params.get('service');
+  const guestCount = Number(params.get('guest_count'));
+  if (Number.isInteger(guestCount) && guestCount >= 10 && guestCount <= 200) {
+    const guestRanges = [[20, '10-20'], [50, '20-50'], [100, '50-100'], [200, '100+']];
+    form.elements.guests.value = guestRanges.find(([limit]) => guestCount <= limit)[1];
+  }
   const bookingService = document.getElementById('bookingService');
   function setMinimumDate() {
     const parts = new Intl.DateTimeFormat('en', {

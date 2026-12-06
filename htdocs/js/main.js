@@ -77,7 +77,8 @@ document.addEventListener('DOMContentLoaded', () => {
     lightbox.className = 'lightbox';
     lightbox.setAttribute('aria-label', 'Просмотр фотографий');
 
-    const image = document.createElement('img');
+    const stage = document.createElement('div');
+    stage.className = 'lightbox__stage';
     const caption = document.createElement('p');
     caption.className = 'lightbox__caption';
     caption.setAttribute('aria-live', 'polite');
@@ -97,28 +98,54 @@ document.addEventListener('DOMContentLoaded', () => {
     next.textContent = 'Вперёд →';
 
     toolbar.append(previous, close, next);
-    lightbox.append(image, caption, toolbar);
+    lightbox.append(stage, caption, toolbar);
     document.body.appendChild(lightbox);
 
     let visibleItems = [];
     let currentIndex = 0;
-    function openImage(index) {
+    let latestImage;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    async function openImage(index) {
       currentIndex = (index + visibleItems.length) % visibleItems.length;
       const item = visibleItems[currentIndex];
       const preview = item.querySelector('img');
       const label = item.querySelector('.gallery__caption > span');
       const kind = item.querySelector('.gallery__caption > small');
+      const description = (kind ? label.textContent + ' · ' + kind.textContent : label.textContent)
+        + ' · ' + (currentIndex + 1) + ' из ' + visibleItems.length;
+      const image = new Image();
+      latestImage = image;
       image.src = preview.currentSrc || preview.src;
       image.alt = preview.alt;
-      caption.textContent = (kind ? label.textContent + ' · ' + kind.textContent : label.textContent)
-        + ' · ' + (currentIndex + 1) + ' из ' + visibleItems.length;
+
+      // Keep the current photo visible until the next one is ready to paint.
+      await image.decode().catch(() => {});
+      if (latestImage !== image || !lightbox.open) return;
+
+      const outgoing = stage.lastElementChild;
+      caption.textContent = description;
+      if (!outgoing || reducedMotion.matches) {
+        stage.replaceChildren(image);
+        return;
+      }
+
+      const outgoingOpacity = getComputedStyle(outgoing).opacity;
+      outgoing.getAnimations().forEach(animation => animation.cancel());
+      stage.replaceChildren(outgoing, image);
+      outgoing.inert = true;
+      const timing = { duration: 240, easing: 'ease-in-out' };
+      outgoing.animate([{ opacity: outgoingOpacity }, { opacity: 0 }], timing).onfinish = () => outgoing.remove();
+      image.animate([{ opacity: 0 }, { opacity: 1 }], timing);
     }
 
     galleryItems.forEach(item => item.addEventListener('click', () => {
       visibleItems = galleryItems.filter(photo => !photo.hidden);
-      openImage(visibleItems.indexOf(item));
+      stage.replaceChildren();
+      caption.textContent = '';
       previous.hidden = next.hidden = visibleItems.length === 1;
       lightbox.showModal();
+      openImage(visibleItems.indexOf(item));
     }));
     previous.addEventListener('click', () => openImage(currentIndex - 1));
     next.addEventListener('click', () => openImage(currentIndex + 1));
@@ -129,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
     lightbox.addEventListener('keydown', event => {
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
-        openImage(currentIndex + (event.key === 'ArrowRight' ? 1 : -1));
+        if (visibleItems.length > 1) openImage(currentIndex + (event.key === 'ArrowRight' ? 1 : -1));
       }
     });
   }

@@ -4,6 +4,8 @@ CREATE TABLE IF NOT EXISTS bookings (
     phone TEXT NOT NULL,
     email TEXT NOT NULL DEFAULT '',
     date TEXT NOT NULL DEFAULT '',
+    event_time TEXT NOT NULL DEFAULT '',
+    event_type TEXT NOT NULL DEFAULT '',
     guests TEXT NOT NULL DEFAULT '',
     message TEXT NOT NULL DEFAULT '',
     status TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'in_progress', 'closed')),

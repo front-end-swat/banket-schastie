@@ -84,6 +84,8 @@ function createBooking(PDO $database, array $data, ?Closure $transport): never
     $guests = field($data['guests'] ?? null, 20);
     $message = field($data['message'] ?? null, 2000);
     $serviceId = $data['service_id'] ?? '';
+    $eventTime = $data['event_time'] ?? '';
+    $eventType = $data['event_type'] ?? '';
     if (!$name || !preg_match('/^\+?[0-9 ()-]{10,20}$/D', $phone)
         || !preg_match('/^\d{10,15}$/D', preg_replace('/\D/', '', $phone))) {
         throw new RequestError(400, 'Введите имя и корректный номер телефона.');
@@ -100,6 +102,12 @@ function createBooking(PDO $database, array $data, ?Closure $transport): never
     }
     if (!in_array($guests, ['', '10-20', '20-50', '50-100', '100+'], true)) {
         throw new RequestError(400, 'Выберите допустимое количество гостей.');
+    }
+    if (!is_string($eventTime) || ($eventTime !== '' && !preg_match('/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/D', $eventTime))) {
+        throw new RequestError(400, 'Укажите корректное время в формате ЧЧ:ММ.');
+    }
+    if (!in_array($eventType, ['', 'Свадьба', 'Корпоратив', 'День рождения или юбилей', 'Другое'], true)) {
+        throw new RequestError(400, 'Выберите формат мероприятия из списка.');
     }
     $service = '';
     if ($serviceId !== '') {
@@ -118,9 +126,10 @@ function createBooking(PDO $database, array $data, ?Closure $transport): never
     consumeAttempt($database, rateKey('booking'), 3600, 10);
     $database->beginTransaction();
     try {
-        $query = $database->prepare('INSERT INTO bookings (name, phone, email, date, guests, message, service_name)
-            VALUES (?, ?, ?, ?, ?, ?, ?)');
-        $query->execute([$name, $phone, $email, $date, $guests, $message, $service]);
+        $query = $database->prepare('INSERT INTO bookings
+            (name, phone, email, date, event_time, event_type, guests, message, service_name)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+        $query->execute([$name, $phone, $email, $date, $eventTime, $eventType, $guests, $message, $service]);
         $id = (int) $database->lastInsertId();
         $database->prepare('INSERT INTO booking_notifications (booking_id) VALUES (?)')->execute([$id]);
         $database->commit();

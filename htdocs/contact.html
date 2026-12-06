@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=gallery">
+  <link rel="stylesheet" href="css/style.css?v=booking">
 </head>
 <body>
 
@@ -90,8 +90,21 @@
           <input type="hidden" name="service_id" value="">
           <input type="text" name="name" aria-label="Ваше имя" maxlength="100" placeholder="Ваше имя" required>
           <input type="tel" name="phone" aria-label="Телефон" maxlength="20" placeholder="Телефон" required>
-          <input type="email" name="email" aria-label="Электронная почта" maxlength="200" placeholder="Email">
-          <input type="date" name="date" aria-label="Дата мероприятия">
+          <label class="booking-label">
+            Email для связи (необязательно)
+            <input type="email" name="email" maxlength="200" autocomplete="email">
+          </label>
+          <select name="event_type" aria-label="Формат мероприятия">
+            <option value="">Формат мероприятия (необязательно)</option>
+            <option>Свадьба</option>
+            <option>Корпоратив</option>
+            <option>День рождения или юбилей</option>
+            <option>Другое</option>
+          </select>
+          <div class="booking-schedule">
+            <label>Дата мероприятия <input type="date" name="date"></label>
+            <label>Желаемое время (МСК) <input type="time" name="event_time"></label>
+          </div>
           <select name="guests" aria-label="Количество гостей">
             <option value="">Количество гостей</option>
             <option value="10-20">10-20</option>
@@ -130,7 +143,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="js/api.js"></script>
-  <script src="js/form.js?v=receipt"></script>
+  <script src="js/form.js?v=booking"></script>
   <script src="js/main.js?v=gallery"></script>
 </body>
 </html>

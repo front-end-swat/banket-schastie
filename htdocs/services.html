@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=gallery">
+  <link rel="stylesheet" href="css/style.css?v=booking">
 </head>
 <body>
 
@@ -44,6 +44,16 @@
   <section class="section services">
     <div class="container">
       <div class="services__grid" id="servicesGrid"></div>
+      <form class="estimate" id="bookingEstimate" hidden aria-labelledby="estimateTitle">
+        <h2 id="estimateTitle">Предварительная стоимость банкета</h2>
+        <div class="estimate__fields">
+          <label>Пакет услуг <select name="package" required></select></label>
+          <label>Количество гостей <input name="guest_count" type="number" min="10" max="200" required placeholder="От 10 до 200"></label>
+        </div>
+        <output role="status" aria-live="polite"></output>
+        <p>Окончательная цена зависит от меню и дополнительных услуг.</p>
+        <button type="submit" class="btn btn--wine" disabled>Оставить заявку с этим пакетом</button>
+      </form>
     </div>
   </section>
 
@@ -63,7 +73,7 @@
   </section>
 
   <script src="js/api.js"></script>
-  <script src="js/api-content.js"></script>
+  <script src="js/api-content.js?v=estimate"></script>
   <script>renderServices('servicesGrid');</script>
 
   <footer class="footer">

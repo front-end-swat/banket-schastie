@@ -24,6 +24,8 @@ async function renderServices(containerId, featureLimit = Infinity) {
   if (!container) return;
   try {
     const services = await getJson('services');
+    const estimate = document.getElementById('bookingEstimate');
+    if (estimate && services.length) setupBookingEstimate(estimate, services);
     container.replaceChildren(...services.map(service => {
       const card = document.createElement('div');
       card.className = `service-card${service.is_featured ? ' service-card--featured' : ''}`;
@@ -65,6 +67,32 @@ async function renderServices(containerId, featureLimit = Infinity) {
   } catch {
     showLoadError(container);
   }
+}
+
+function setupBookingEstimate(form, services) {
+  const packages = form.elements.package;
+  const guests = form.elements.guest_count;
+  const output = form.querySelector('output');
+  const submit = form.querySelector('button');
+  const money = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 });
+
+  packages.replaceChildren(new Option('Выберите пакет', ''), ...services.map(service =>
+    new Option(service.name, service.id)));
+  form.hidden = false;
+
+  function updateEstimate() {
+    const service = services.find(item => String(item.id) === packages.value);
+    submit.disabled = !service || !guests.validity.valid;
+    output.textContent = submit.disabled ? '' : 'От ' + money.format(service.price * guests.valueAsNumber);
+  }
+
+  form.addEventListener('input', updateEstimate);
+  form.addEventListener('change', updateEstimate);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const params = new URLSearchParams({ service: packages.value, guest_count: guests.value });
+    location.href = 'contact.html?' + params + '#contactForm';
+  });
 }
 
 async function renderReviews(containerId, limit = Infinity) {

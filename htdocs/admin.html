@@ -84,6 +84,14 @@
   .admin-card__info .notification-status { margin-top: .5rem; color: #522b3d; }
   .btn-notify { color: #fff; background: #55283a; border: 0; border-radius: 6px; padding: 8px 12px; cursor: pointer; }
   .btn-notify:disabled { opacity: .65; cursor: wait; }
+  .bookings-filters { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: .75rem; }
+  .bookings-filters label { flex: 1 1 200px; min-width: 0; font-size: .85rem; }
+  .bookings-filters input, .bookings-filters select {
+    display: block; width: 100%; min-height: 42px; margin-top: .25rem;
+    padding: .5rem .65rem; border: 1px solid #d6c6ca; border-radius: 6px;
+    background: white; color: inherit; font: inherit;
+  }
+  .bookings-result { margin-bottom: .6rem; font-size: .85rem; }
   @media (max-width: 560px) {
     .admin-card { align-items: stretch; flex-direction: column; gap: .75rem; }
   }
@@ -112,6 +120,20 @@
   </div>
 
   <div class="admin-section active" id="section-bookings">
+    <div class="bookings-filters">
+      <label>Номер заявки или телефон
+        <input type="search" id="bookingSearch" placeholder="Например, №12 или 9991234567" autocomplete="off">
+      </label>
+      <label>Фильтр по статусу
+        <select id="bookingStatusFilter">
+          <option value="">Все заявки</option>
+          <option value="new">Новые</option>
+          <option value="in_progress">В работе</option>
+          <option value="closed">Закрытые</option>
+        </select>
+      </label>
+    </div>
+    <p class="bookings-result" id="bookingResult" role="status"></p>
     <div id="bookingsList"></div>
   </div>
 
@@ -254,6 +276,12 @@ function switchTab(name) {
 }
 
 // ===== Bookings =====
+const bookingSearch = document.getElementById('bookingSearch');
+const bookingStatusFilter = document.getElementById('bookingStatusFilter');
+let bookings = [];
+bookingSearch.addEventListener('input', renderBookings);
+bookingStatusFilter.addEventListener('change', renderBookings);
+
 function notificationLabel(booking) {
   if (!booking.notification_status) return '';
   if (booking.notification_status === 'sent') return 'Письмо отправлено';
@@ -268,16 +296,41 @@ function notificationLabel(booking) {
 async function loadBookings() {
   const data = await api('/bookings');
   if (!data) return;
-  document.getElementById('bookingsCount').textContent = data.length;
+  bookings = data;
+  document.getElementById('bookingsCount').textContent = bookings.length;
+  renderBookings();
+}
+
+function renderBookings() {
+  const status = bookingStatusFilter.value;
+  const search = bookingSearch.value.trim();
+  const number = search.match(/^(?:[№#]\s*)?(\d+)$/)?.[1];
+  const phoneDigits = search.replace(/\D/g, '');
+  const searchByPhone = phoneDigits.length >= 4 && /^[+\d ()-]+$/.test(search);
+  const localPhone = value => value.replace(/\D/g, '').replace(/^[78](?=\d{10}$)/, '');
+  const results = bookings.filter(booking => {
+    if (status && booking.status !== status) return false;
+    return !search || String(booking.id) === number
+      || (searchByPhone && localPhone(booking.phone).includes(localPhone(phoneDigits)));
+  });
+  document.getElementById('bookingResult').textContent =
+    status || search ? 'Найдено: ' + results.length : '';
   const list = document.getElementById('bookingsList');
-  if (!data.length) { list.innerHTML = '<div class="empty-state">Заявок пока нет</div>'; return; }
-  list.innerHTML = data.map(b => `
+  if (!results.length) {
+    list.innerHTML = bookings.length
+      ? '<div class="empty-state">По вашему запросу ничего не найдено</div>'
+      : '<div class="empty-state">Заявок пока нет</div>';
+    return;
+  }
+  list.innerHTML = results.map(b => `
     <div class="admin-card">
       <div class="admin-card__info">
         <h3>№${b.id} · ${escapeHtml(b.name)}</h3>
         <p>📞 ${escapeHtml(b.phone)}</p>
         ${b.email ? `<p>✉️ ${escapeHtml(b.email)}</p>` : ''}
         ${b.date ? `<p>📅 ${escapeHtml(b.date)}</p>` : ''}
+        ${b.event_time ? `<p>Желаемое время: ${escapeHtml(b.event_time)} (МСК)</p>` : ''}
+        ${b.event_type ? `<p>Формат: ${escapeHtml(b.event_type)}</p>` : ''}
         ${b.service_name ? `<p>Пакет: ${escapeHtml(b.service_name)}</p>` : ''}
         ${b.guests ? `<p>👥 ${escapeHtml(b.guests)} гостей</p>` : ''}
         ${b.message ? `<p>📝 ${escapeHtml(b.message)}</p>` : ''}

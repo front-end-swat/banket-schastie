@@ -17,7 +17,7 @@ function deliverBookingNotification(PDO $database, int $id, Closure $transport):
     ");
     $claim->execute(['now' => $now, 'id' => $id, 'stale' => $now - NOTIFICATION_RETRY_AFTER]);
 
-    $read = $database->prepare('SELECT b.id, b.date, b.guests, b.service_name, n.status
+    $read = $database->prepare('SELECT b.id, b.date, b.event_time, b.event_type, b.guests, b.service_name, n.status
         FROM booking_notifications n JOIN bookings b ON b.id = n.booking_id WHERE b.id = ?');
     $read->execute([$id]);
     $booking = $read->fetch();
@@ -44,7 +44,13 @@ function deliverBookingNotification(PDO $database, int $id, Closure $transport):
 function bookingNotificationText(array $booking): string
 {
     $lines = ['Новая заявка №' . $booking['id'] . ' — банкетный зал «Счастье»'];
-    foreach (['date' => 'Дата', 'guests' => 'Гостей', 'service_name' => 'Пакет'] as $field => $label) {
+    foreach ([
+        'date' => 'Дата',
+        'event_time' => 'Желаемое время (МСК)',
+        'event_type' => 'Формат',
+        'guests' => 'Гостей',
+        'service_name' => 'Пакет',
+    ] as $field => $label) {
         if ($booking[$field] !== '') {
             $lines[] = $label . ': ' . $booking[$field];
         }
